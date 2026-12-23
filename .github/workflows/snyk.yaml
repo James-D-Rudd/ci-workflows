@@ -15,19 +15,6 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4.1.7
 
-      - name: Setup Python
-        uses: actions/setup-python@v5.1.1
-        with:
-          python-version: "3.11"
-
-      - name: Install Poetry
-        run: "pip install poetry==2.4.1 --only-binary :all:"
-
-      - name: Install dependencies
-        env:
-          POETRY_INSTALLER_ONLY_BINARY: ":all:"
-        run: poetry install --no-interaction --no-ansi
-
       - name: Install Snyk CLI
         run: npm install -g snyk@1.1297.3 --ignore-scripts --no-fund --no-audit
 
